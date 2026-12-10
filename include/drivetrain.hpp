@@ -8,12 +8,6 @@ class Drivetrain {
         pros::MotorGroup rightMotors;
         
     public:
-        //getters and setters
-
-        //int32_t get_vertical_velocity(); //gets forward/backward velocity
-        //int32_t get_turning_velocity(); //gets left/right velocity
-        //int32_t get_avg_velocity(); //gets total velocity
-
         //constructor
         Drivetrain(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3);
 

@@ -1,146 +1,44 @@
-#pragma once
 #include "Robot.hpp"
-#include "lemlib/api.hpp"  //IWYU pragma: keep
-#include "ports.hpp"
 
 //robot constructor
-Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t intake1, int8_t intake2) :
+Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2) :
     dt {left1,  left2,  left3,  right1,  right2,  right3},
-    intake {intake1, intake2}
+    lift {lift1, lift2}
 {};
 
         //update robot components
-        void Robot::update_intake(){
-            //press
-            // int voltageToBeSet = 0;
-            // if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
-            //     voltageToBeSet = 600;
-            // }
-            // else if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
-            //     voltageToBeSet = -600;
-            // }
-            // intake.move(voltageToBeSet);
+        void Robot::update_lift(){
+            //press: hold R1 = forward, hold R2 = reverse, release = stop
+            int voltageToBeSet = 0;
+            if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_R1)) {
+                voltageToBeSet = 600;
+            }
+            else if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_R2)) {
+                voltageToBeSet = -600;
+            }
+            lift.move(voltageToBeSet);
 
-            //toggle
+            //toggle: tap R1 = forward at 150 (tap again to stop), tap R2 = reverse at -150
             // if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-            //     if (intake.get_elevator_velocity() == 150) {
-            //         //intake.set_intake_velocity(0);
-            //         intake.set_elevator_velocity(0);
+            //     if (lift.get_velocity() == 150) { //150
+            //         lift.set_velocity(0);
             //     }
             //     else {
-            //         //intake.set_intake_velocity(250); //change?
-            //         intake.set_elevator_velocity(150);
+            //         lift.set_velocity(150); //150
             //     }
             // }
             // if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-            //     if (intake.get_elevator_velocity() == -150) {
-            //         //intake.set_intake_velocity(0);
-            //         intake.set_elevator_velocity(0);
+            //     if (lift.get_velocity() == -150) { //-150
+            //         lift.set_velocity(0);
             //     }
             //     else {
-            //         //intake.set_intake_velocity(-250); //change?
-            //         intake.set_elevator_velocity(-150);
+            //         lift.set_velocity(-150); //-150
             //     }
             // }
-            // if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
-            //     if (intake.get_intake_velocity() == 250) {
-            //         intake.set_intake_velocity(0);
-            //     }
-            //     else {
-            //         intake.set_intake_velocity(250);
-            //     }
-            // }
-            // if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
-            //     if (intake.get_intake_velocity() == -250) {
-            //         intake.set_intake_velocity(0);
-            //     }
-            //     else {
-            //         intake.set_intake_velocity(-250);
-            //     }
-            // }
-
-            if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R1)) {
-                if (intake.get_velocity() == 150) { //150
-                    intake.set_velocity(0);
-                }
-                else {
-                    intake.set_velocity(150); //150
-                }
-            }
-            if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_R2)) {
-                if (intake.get_velocity() == -150) { //-150
-                    intake.set_velocity(0);
-                }
-                else {
-                    intake.set_velocity(-150); //-150
-                }
-            }
-            intake.move(intake.get_velocity());
+            // lift.move(lift.get_velocity());
         }
 
         void Robot::update_drivetrain() {
-            pros::MotorGroup left_side_motors({ports::LEFT_FRONT_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_BACK_DT}, pros::MotorGearset::blue);
-            pros::MotorGroup right_side_motors({ports::RIGHT_FRONT_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_BACK_DT}, pros::MotorGearset::blue);
-
-            lemlib::Drivetrain drivetrain(
-                &left_side_motors, //left motor group
-                &right_side_motors, //right motor group
-                14.9, //track width
-                3.25, //wheel diameter
-                450, //drivetrain rpm
-                2 //horizontal drift
-            );
-
-            pros::Imu intertial_sensor(11); //add port
-
-            lemlib::OdomSensors sensors(
-	            nullptr,
-	            nullptr,
-	            nullptr,
-	            nullptr,
-	            &intertial_sensor
-            );
-
-            // forward/backward PID
-            lemlib::ControllerSettings lateralController(
-	            7, // proportional gain (kP)
-                0, // integral gain (kI)
-                3, // derivative gain (kD)
-                3, // anti windup
-                1, // small error range, in inches
-                100, // small error range timeout, in milliseconds
-                3, // large error range, in inches
-                500, // large error range timeout, in milliseconds
-                10 // maximum acceleration (slew)
-            );
-
-            // turning PID
-            lemlib::ControllerSettings angularController(
-	            2.15, // proportional gain (kP)
-                0, // integral gain (kI)
-                12, // derivative gain (kD)
-                0, // anti windup
-                0, // small error range, in inches
-                0, // small error range timeout, in milliseconds
-                0, // large error range, in inches
-                0, // large error range timeout, in milliseconds
-                0 // maximum acceleration (slew)
-            );
-
-            lemlib::ExpoDriveCurve throttle_curve(3, // joystick deadband out of 127
-	            10, // minimum output where drivetrain will move out of 127
-	            1.019 // expo curve gain
-            );
-
-            // input curve for steer input during driver control
-            lemlib::ExpoDriveCurve steer_curve(3, // joystick deadband out of 127
-                10, // minimum output where drivetrain will move out of 127
-                1.019 // expo curve gain
-            );
-
-            lemlib::Chassis chassis(drivetrain, lateralController, angularController, sensors, &throttle_curve, &steer_curve);
-
-
             int turn = m_controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X); //for arcade control
             int left_power = m_controller.get_analog(pros::E_CONTROLLER_ANALOG_LEFT_Y);
             int right_power = m_controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_Y);
@@ -148,12 +46,10 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
             dt.tank_control(left_power, right_power);
             //dt.arcade_control(left_power, turn);
 
-            //chassis.arcade(left_power, turn);
-            //chassis.tank(left_power, right_power);
         }
     
         //update function for whole robot
-        void Robot::update(std::string info){
+        void Robot::update(){
             update_drivetrain();
-            update_intake();
+            update_lift();
         }

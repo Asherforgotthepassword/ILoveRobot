@@ -1,5 +1,5 @@
 #pragma once
-#include "intake.hpp"
+#include "lift.hpp"
 #include "drivetrain.hpp"
 
 
@@ -9,15 +9,15 @@ class Robot {
 
         //robot components
         Drivetrain dt;
-        Intake intake;
+        Lift lift;
 
         //update robot components
-        void update_intake();
+        void update_lift();
         void update_drivetrain();
 
     public:
-        Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t intake1, int8_t intake2);
+        Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2);
 
         //update function for whole robot
-        void update(std::string info);
+        void update();
 };

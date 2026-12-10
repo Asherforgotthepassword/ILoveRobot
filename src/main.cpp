@@ -63,7 +63,7 @@ void competition_initialize() {}
  */
 void autonomous() {
 	Drivetrain drivetrain (ports::LEFT_BACK_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_FRONT_DT, ports::RIGHT_BACK_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_FRONT_DT);
-	Intake intake (ports::INTAKE_MOTOR_1, ports::INTAKE_MOTOR_2);
+	Lift lift (ports::LIFT_MOTOR_1, ports::LIFT_MOTOR_2);
 
 	//moves forward a bit 
 	// drivetrain.move_velocity(100,100);
@@ -86,9 +86,9 @@ void autonomous() {
 	drivetrain.move_velocity(100,100);
 	pros::Task::delay(300);
 	drivetrain.move_velocity(0,0);
-	intake.move(150);
+	lift.move(150);
 	pros::Task::delay(4000);
-	intake.move(0);
+	lift.move(0);
 }
 
 /**
@@ -105,10 +105,10 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	Robot robot (ports::LEFT_BACK_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_FRONT_DT, ports::RIGHT_BACK_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_FRONT_DT, ports::INTAKE_MOTOR_1, ports::INTAKE_MOTOR_2);
+	Robot robot (ports::LEFT_BACK_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_FRONT_DT, ports::RIGHT_BACK_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_FRONT_DT, ports::LIFT_MOTOR_1, ports::LIFT_MOTOR_2);
 
 	while(true) {
-		robot.update("hi");
+		robot.update();
 		std::printf("hellox2");
 		pros::Task::delay(10);
 	}

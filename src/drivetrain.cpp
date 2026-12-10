@@ -1,4 +1,3 @@
-#pragma once
 #include "api.h"
 #include "drivetrain.hpp"
 
@@ -7,11 +6,6 @@
             leftMotors {{left1, left2, left3}},
             rightMotors {{right1, right2, right3}}
         {};
-        //getters and setters
-
-        //int32_t get_vertical_velocity(); //gets forward/backward velocity
-        //int32_t get_turning_velocity(); //gets left/right velocity
-        //int32_t get_avg_velocity(); //gets total velocity
 
         void Drivetrain::move_velocity(int left_velocity, int right_velocity)
         {

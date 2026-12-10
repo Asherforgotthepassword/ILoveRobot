@@ -1,3 +1,4 @@
+#pragma once
 #include <cstdint>
 
 namespace ports {
@@ -11,7 +12,7 @@ namespace ports {
     constexpr int8_t RIGHT_MIDDLE_DT = 8; // -3;
     constexpr int8_t RIGHT_FRONT_DT = 14; // -11'
 
-    constexpr int8_t INTAKE_MOTOR_1 = 1;
-    constexpr int8_t INTAKE_MOTOR_2 = -21; //change
+    constexpr int8_t LIFT_MOTOR_1 = 1;
+    constexpr int8_t LIFT_MOTOR_2 = -21; //change
 
 };
