@@ -1,5 +1,4 @@
 #include "Robot.hpp"
-#include <cstdlib>
 
 //robot constructor
 Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2, int8_t claw_port) :
@@ -41,17 +40,14 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
         }
 
         void Robot::update_claw() {
-            //right joystick left/right controls the claw
-            //push one way = motor spins one way, push the other way = reverse
-            //the further you push, the faster it goes
-            int power = m_controller.get_analog(pros::E_CONTROLLER_ANALOG_RIGHT_X);
-
-            //deadband: ignore small pushes so the claw doesn't creep
-            //when the stick gets bumped sideways while driving
-            if (std::abs(power) < 20) {
-                power = 0;
+            //hold L1 = claw motor forward, hold L2 = reverse, release = stop (HOLD keeps it in place)
+            int power = 0;
+            if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
+                power = 127;
             }
-
+            else if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
+                power = -127;
+            }
             claw.move(power);
         }
 
