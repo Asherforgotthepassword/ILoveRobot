@@ -12,7 +12,9 @@ namespace ports {
     constexpr int8_t RIGHT_MIDDLE_DT = 8; // -3;
     constexpr int8_t RIGHT_FRONT_DT = 14; // -11'
 
-    constexpr int8_t LIFT_MOTOR_1 = 1;
-    constexpr int8_t LIFT_MOTOR_2 = -21; //change
+    constexpr int8_t LIFT_MOTOR_1 = 10;
+    constexpr int8_t LIFT_MOTOR_2 = -19; //change
+
+    constexpr int8_t CLAW_MOTOR = 1; //change to the real port, make negative to reverse
 
 };
