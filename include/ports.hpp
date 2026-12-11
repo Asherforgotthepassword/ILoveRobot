@@ -15,6 +15,6 @@ namespace ports {
     constexpr int8_t LIFT_MOTOR_1 = 10;
     constexpr int8_t LIFT_MOTOR_2 = -19; //change
 
-    constexpr int8_t CLAW_MOTOR = 1; //change to the real port, make negative to reverse
+    constexpr int8_t CLAW_MOTOR = 16; //make negative to reverse
 
 };
