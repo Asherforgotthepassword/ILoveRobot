@@ -66,29 +66,29 @@ void autonomous() {
 	Lift lift (ports::LIFT_MOTOR_1, ports::LIFT_MOTOR_2);
 
 	//moves forward a bit 
-	// drivetrain.move_velocity(100,100);
-	// pros::Task::delay(300);
-	// drivetrain.move_velocity(0,0);
-
-	//scores preload (place robot next to parking zone)
-	drivetrain.move_velocity(100,100);
-	pros::Task::delay(700);
-	drivetrain.move_velocity(0,0);
-	drivetrain.move_velocity(50,-50);
-	pros::Task::delay(600);
-	drivetrain.move_velocity(0,0);
-	drivetrain.move_velocity(100,100);
-	pros::Task::delay(800);
-	drivetrain.move_velocity(0,0);
-	drivetrain.move_velocity(-50, 50);
-	pros::Task::delay(600);
-	drivetrain.move_velocity(0,0);
 	drivetrain.move_velocity(100,100);
 	pros::Task::delay(300);
 	drivetrain.move_velocity(0,0);
-	lift.move(150);
-	pros::Task::delay(4000);
-	lift.move(0);
+
+	//scores preload (place robot next to parking zone)
+	// drivetrain.move_velocity(100,100);
+	// pros::Task::delay(700);
+	// drivetrain.move_velocity(0,0);
+	// drivetrain.move_velocity(50,-50);
+	// pros::Task::delay(600);
+	// drivetrain.move_velocity(0,0);
+	// drivetrain.move_velocity(100,100);
+	// pros::Task::delay(800);
+	// drivetrain.move_velocity(0,0);
+	// drivetrain.move_velocity(-50, 50);
+	// pros::Task::delay(600);
+	// drivetrain.move_velocity(0,0);
+	// drivetrain.move_velocity(100,100);
+	// pros::Task::delay(300);
+	// drivetrain.move_velocity(0,0);
+	// lift.move(150);
+	// pros::Task::delay(4000);
+	// lift.move(0);
 }
 
 /**
@@ -105,7 +105,7 @@ void autonomous() {
  * task, not resume it from where it left off.
  */
 void opcontrol() {
-	Robot robot (ports::LEFT_BACK_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_FRONT_DT, ports::RIGHT_BACK_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_FRONT_DT, ports::LIFT_MOTOR_1, ports::LIFT_MOTOR_2, ports::CLAW_MOTOR);
+	Robot robot (ports::LEFT_BACK_DT, ports::LEFT_MIDDLE_DT, ports::LEFT_FRONT_DT, ports::RIGHT_BACK_DT, ports::RIGHT_MIDDLE_DT, ports::RIGHT_FRONT_DT, ports::LIFT_MOTOR_1, ports::LIFT_MOTOR_2, ports::CLAW_MOTOR, ports::WING_MOTOR);
 
 	while(true) {
 		robot.update();

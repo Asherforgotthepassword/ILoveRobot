@@ -1,10 +1,11 @@
 #include "Robot.hpp"
 
 //robot constructor
-Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2, int8_t claw_port) :
+Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2, int8_t claw_port, int8_t wing_port) :
     dt {left1,  left2,  left3,  right1,  right2,  right3},
     lift {lift1, lift2},
-    claw {claw_port}
+    claw {claw_port},
+    wing {wing_port}
 {};
 
         //update robot components
@@ -40,15 +41,34 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
         }
 
         void Robot::update_claw() {
-            //hold L1 = claw motor forward, hold L2 = reverse, release = stop (HOLD keeps it in place)
-            int power = 0;
-            if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_L1)) {
-                power = 127;
+            //toggle: tap L1 toggles forward (tap again to stop), tap L2 toggles reverse
+            if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L1)) {
+                claw_power = (claw_power == 127) ? 0 : 127;
             }
-            else if (m_controller.get_digital(pros::E_CONTROLLER_DIGITAL_L2)) {
-                power = -127;
+            else if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_L2)) {
+                claw_power = (claw_power == -127) ? 0 : -127;
             }
-            claw.move(power);
+            claw.move(claw_power);
+        }
+
+        void Robot::update_wing() {
+            //bump: tap X pulses the wing motor forward briefly, tap B pulses it in reverse, then it stops on its own
+            constexpr uint32_t WING_PULSE_MS = 300; //tune to how long the motor needs to kick the wing past its pivot
+
+            if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
+                wing_power = 127;
+                wing_pulse_end = pros::millis() + WING_PULSE_MS;
+            }
+            else if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
+                wing_power = -127;
+                wing_pulse_end = pros::millis() + WING_PULSE_MS;
+            }
+
+            if (wing_power != 0 && pros::millis() >= wing_pulse_end) {
+                wing_power = 0;
+            }
+
+            wing.move(wing_power);
         }
 
         void Robot::update_drivetrain() {
@@ -66,4 +86,5 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
             update_drivetrain();
             update_lift();
             update_claw();
+            update_wing();
         }
