@@ -1,11 +1,11 @@
 #include "Robot.hpp"
 
 //robot constructor
-Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2, int8_t claw_port, int8_t wing_port) :
+Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t right2, int8_t right3, int8_t lift1, int8_t lift2, int8_t claw_port, int8_t toggle_port) :
     dt {left1,  left2,  left3,  right1,  right2,  right3},
     lift {lift1, lift2},
     claw {claw_port},
-    wing {wing_port}
+    toggle {toggle_port}
 {};
 
         //update robot components
@@ -51,24 +51,24 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
             claw.move(claw_power);
         }
 
-        void Robot::update_wing() {
-            //bump: tap X pulses the wing motor forward briefly, tap B pulses it in reverse, then it stops on its own
-            constexpr uint32_t WING_PULSE_MS = 300; //tune to how long the motor needs to kick the wing past its pivot
+        void Robot::update_toggle() {
+            //bump: tap X pulses the toggle motor forward briefly, tap B pulses it in reverse, then it stops on its own
+            constexpr uint32_t TOGGLE_PULSE_MS = 300; //tune to how long the motor needs to kick the toggle past its pivot
 
             if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_X)) {
-                wing_power = 127;
-                wing_pulse_end = pros::millis() + WING_PULSE_MS;
+                toggle_power = 127;
+                toggle_pulse_end = pros::millis() + TOGGLE_PULSE_MS;
             }
             else if (m_controller.get_digital_new_press(pros::E_CONTROLLER_DIGITAL_B)) {
-                wing_power = -127;
-                wing_pulse_end = pros::millis() + WING_PULSE_MS;
+                toggle_power = -127;
+                toggle_pulse_end = pros::millis() + TOGGLE_PULSE_MS;
             }
 
-            if (wing_power != 0 && pros::millis() >= wing_pulse_end) {
-                wing_power = 0;
+            if (toggle_power != 0 && pros::millis() >= toggle_pulse_end) {
+                toggle_power = 0;
             }
 
-            wing.move(wing_power);
+            toggle.move(toggle_power);
         }
 
         void Robot::update_drivetrain() {
@@ -86,5 +86,5 @@ Robot::Robot(int8_t left1, int8_t left2, int8_t left3, int8_t right1, int8_t rig
             update_drivetrain();
             update_lift();
             update_claw();
-            update_wing();
+            update_toggle();
         }
